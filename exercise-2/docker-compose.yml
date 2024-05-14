@@ -1,0 +1,16 @@
+version: '3'
+services:
+  server:
+    build: .
+    image: aliarslanpay/cc-exercise-2:1.1.0
+    depends_on:
+      - mongo
+    ports:
+      - "3030:3030"
+    environment:
+      - DATABASE_URI=mongodb://mongo:27017
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
